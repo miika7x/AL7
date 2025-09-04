@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL7OKOMA</title>
+
+  <!-- خط Cairo -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <!-- أيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url("1013109.jpeg") no-repeat center center;
+      background-size: cover;
+      color: white;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #ff3366;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px #ff3366, 0 0 20px #ff0066;
+    }
+    p.subtitle {
+      margin-bottom: 20px;
+      color: #ff3366;
+      font-size: 1.2em;
+    }
+
+    /* ✨ صورة */
+    img.profile {
+      border-radius: 50%;
+      width: 150px;
+      border: 3px solid #ff3366;
+      box-shadow: 0 0 20px #ff3366, 0 0 40px #ff0066;
+      animation: glowPulse 3s infinite alternate;
+    }
+    @keyframes glowPulse {
+      0%   { box-shadow: 0 0 10px #ff3366, 0 0 20px #ff0066; }
+      100% { box-shadow: 0 0 25px #ff3366, 0 0 50px #ff0066; }
+    }
+
+    /* 🟢 الحاوية الأساسية */
+    .social-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .social-column {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* 🔘 الأزرار */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      width: 220px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.3s;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      z-index: 1;
+    }
+
+    /* ✨ Stroke متحرك */
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 30px;
+      padding: 2px;
+      background: linear-gradient(90deg, #ff3366, #00f2ea, #fffc00, #25d366, #ff3366);
+      background-size: 300% 300%;
+      animation: borderAnim 5s linear infinite;
+      -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+      z-index: -1;
+    }
+    @keyframes borderAnim {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    /* ✨ تأثيرات */
+    .btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(255,255,255,0.3);
+    }
+    .btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .btn i { font-size: 20px; }
+
+    /* 🌈 ألوان */
+    .instagram { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); }
+    .facebook  { background: #1877f2; }
+    .tiktok    { background: linear-gradient(45deg, #000000, #ff0050, #00f2ea); }
+    .youtube   { background: #ff0000; }
+    .snapchat  { background: #fffc00; color: black; text-shadow: 0 0 2px rgba(255,255,255,0.6); }
+    .twitter   { background: #1da1f2; }
+    .telegram  { background: #0088cc; }
+    .email     { background: #ff6600; }
+    .whatsapp  { background: #25d366; }
+
+    /* ✅ واتساب تحت في الوسط */
+    .whatsapp-center { margin-top: 30px; }
+
+    /* 📞 زر الهاتف */
+    .phone-fixed {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(45deg, #11998e, #38ef7d);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    /* 📱 للجوال */
+    @media (max-width: 768px) {
+      .social-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+      .social-column {
+        width: 100%;
+        align-items: center;
+      }
+      .btn { width: 90%; max-width: 300px; }
+      img.profile { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>👑AL7OKOMA👑</h1>
+  <p class="subtitle">📟FIND ME HERE📟</p>
+
+  <!-- ✅ صورة -->
+  <img src="hakim.jpg" alt="صورتك" class="profile">
+
+  <!-- ✅ تقسيم 4 يمين + 4 يسار -->
+  <div class="social-container">
+    <div class="social-column">
+      <a href="https://www.instagram.com/abd_e.l_hakim/" target="_blank" class="btn instagram"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="https://www.facebook.com/AbdL7akim" target="_blank" class="btn facebook"><i class="fab fa-facebook"></i> Facebook</a>
+      <a href="https://www.tiktok.com/@al777okoma" target="_blank" class="btn tiktok"><i class="fab fa-tiktok"></i> TikTok</a>
+      <a href="https://www.youtube.com/@AL-7OKOMA" target="_blank" class="btn youtube"><i class="fab fa-youtube"></i> YouTube</a>
+    </div>
+
+    <div class="social-column">
+      <a href="https://www.snapchat.com/add/al_7okoma" target="_blank" class="btn snapchat"><i class="fab fa-snapchat-ghost"></i> Snapchat</a>
+      <a href="https://x.com/Al777Abd" target="_blank" class="btn twitter"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+      <a href="https://t.me/al777okoma" target="_blank" class="btn telegram"><i class="fab fa-telegram"></i> Telegram</a>
+      <a href="mailto:kaimhakim2002@gmail.com" target="_blank" class="btn email"><i class="fas fa-envelope"></i> Email</a>
+    </div>
+  </div>
+
+  <!-- ✅ واتساب وحدو في الوسط تحت -->
+  <div class="whatsapp-center">
+    <a href="https://wa.me/213795434156" target="_blank" class="btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  </div>
+
+  <!-- 📞 زر الهاتف ثابت -->
+  <a href="tel:0795434156" class="phone-fixed">
+    <i class="fas fa-phone"></i> 0795434156
+  </a>
+</body>
+</html>
